@@ -4,3 +4,4 @@ logs/
 *.key
 .env
 subscription*.json
+.vscode/
