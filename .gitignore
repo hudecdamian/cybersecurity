@@ -1,0 +1,7 @@
+# Secrets and real data never go to GitHub
+secrets/
+logs/
+*.pem
+*.key
+.env
+subscription*.json
