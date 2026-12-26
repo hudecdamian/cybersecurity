@@ -5,21 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4f1">
   <title>homelab / alerts</title>
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1><img src="icon-192.png" alt="" width="28" height="28" style="vertical-align:-4px;margin-right:10px">homelab / alerts</h1>
+    <h1>
+      <img
+        src="icon-192.png"
+        alt=""
+        width="28"
+        height="28"
+        style="vertical-align: -4px; margin-right: 10px"
+      >
+      homelab / alerts
+    </h1>
     <span class="mono">demo · sample data</span>
   </header>
+
   <main>
     <ul id="list"></ul>
+
     <section id="detail" hidden></section>
+
     <button id="test" type="button">Send test notification</button>
     <p id="status" role="status"></p>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
