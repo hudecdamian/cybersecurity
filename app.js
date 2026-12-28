@@ -1,19 +1,4 @@
-// Sample data only. Real alerts are stored locally in IndexedDB on the device.
-const sampleAlerts = [
-  { time: "18:38", title: "Suspicious PowerShell", risk: "High", host: "HomeLab", tactic: "Execution", technique: "T1059.001",
-    reason: "3 of 5 indicators: -nop, iex, DownloadString",
-    command: "powershell.exe -nop -c \"Write-Output 'iex DownloadString test'\"" },
-  { time: "18:21", title: "Run key written", risk: "Medium", host: "HomeLab", tactic: "Persistence", technique: "T1547.001",
-    reason: "Value written under CurrentVersion\\Run",
-    command: "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v HomeLabTest2 /t REG_SZ /d \"hostname\" /f" },
-  { time: "18:07", title: "Scheduled task created", risk: "Medium", host: "HomeLab", tactic: "Persistence", technique: "T1053.005",
-    reason: "schtasks.exe with /create",
-    command: "schtasks /create /tn \"HomeLabTest\" /tr \"hostname\" /sc once /st 23:59" },
-  { time: "17:52", title: "Discovery burst", risk: "Medium", host: "HomeLab", tactic: "Discovery", technique: "T1016, T1033, T1087.001",
-    reason: "3 different techniques within 5 minutes",
-    command: "whoami; net user; ipconfig /all;" }
-];
-
+// Real alerts are stored locally in IndexedDB on the device.
 const DB_NAME = "homelab-alerts-db";
 const STORE_NAME = "alerts";
 
@@ -62,7 +47,7 @@ function el(tag, text, className) {
   return node;
 }
 
-let selected = sampleAlerts[0];
+let selected = null;
 
 function show(alert, button) {
   selected = alert;
@@ -81,18 +66,24 @@ function show(alert, button) {
 }
 
 async function render() {
-  const saved = await loadSavedAlerts();
-  const usingLive = saved.length > 0;
-  const alerts = usingLive ? saved : sampleAlerts;
+  const alerts = await loadSavedAlerts();
+  const hasAlerts = alerts.length > 0;
 
   if (mode) {
-    mode.textContent = usingLive ? `live · ${saved.length} saved` : "demo · sample data";
+    mode.textContent = `live · ${alerts.length} saved`;
   }
   if (clearBtn) {
-    clearBtn.hidden = !usingLive;
+    clearBtn.hidden = !hasAlerts;
   }
 
   list.replaceChildren();
+  if (!hasAlerts) {
+    selected = null;
+    detail.replaceChildren();
+    detail.hidden = true;
+    return;
+  }
+
   alerts.forEach((alert, i) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -132,8 +123,14 @@ document.getElementById("test").addEventListener("click", async () => {
     return;
   }
   const registration = await navigator.serviceWorker.ready;
-  await registration.showNotification(`[${selected.risk.toUpperCase()}] ${selected.title}`, {
-    body: `HomeLab · ${selected.tactic} · ${selected.technique} (test)`,
+  const title = selected
+    ? `[${selected.risk.toUpperCase()}] ${selected.title}`
+    : "[TEST] HomeLab Alerts";
+  const body = selected
+    ? `${selected.host || "HomeLab"} · ${selected.tactic} · ${selected.technique} (test)`
+    : "HomeLab · test notification";
+  await registration.showNotification(title, {
+    body,
     icon: "icon-192.png"
   });
   status.textContent = "Test notification sent.";
