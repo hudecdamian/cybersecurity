@@ -26,7 +26,10 @@ function el(tag, text, className) {
   return node;
 }
 
+let selected = alerts[0];   // the alert currently open in the app
+
 function show(alert, button) {
+  selected = alert;
   list.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
   button.setAttribute("aria-pressed", "true");
   const fields = document.createElement("dl");
@@ -59,8 +62,8 @@ document.getElementById("test").addEventListener("click", async () => {
     return;
   }
   const registration = await navigator.serviceWorker.ready;
-  await registration.showNotification("[HIGH] Suspicious PowerShell", {
-    body: "HomeLab · Execution · T1059.001 (test)",
+  await registration.showNotification(`[${selected.risk.toUpperCase()}] ${selected.title}`, {
+    body: `HomeLab · ${selected.tactic} · ${selected.technique} (test)`,
     icon: "icon-192.png"
   });
   status.textContent = "Test notification sent.";
