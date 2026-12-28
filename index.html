@@ -12,13 +12,14 @@
 <body>
   <header>
     <h1><img src="icon-192.png" alt="" width="28" height="28" style="vertical-align:-4px;margin-right:10px">homelab / alerts</h1>
-    <span class="mono">demo · sample data</span>
+    <span id="mode" class="mono">demo · sample data</span>
   </header>
   <main>
     <ul id="list"></ul>
     <section id="detail" hidden></section>
     <button id="test" type="button">Send test notification</button>
     <button id="register" type="button">Register this device</button>
+    <button id="clear" type="button" hidden style="margin-top:10px;min-height:48px;width:100%;background:none;color:#555;border:1px solid #bbb;font:600 .9rem system-ui,sans-serif;cursor:pointer">Clear saved alerts</button>
     <p id="status" role="status"></p>
     <textarea id="subscription" rows="7" readonly hidden aria-label="Device registration"></textarea>
   </main>
